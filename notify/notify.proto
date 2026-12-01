@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package notify;
+
+option go_package = "./notify";
+
+message NotifyRequest {
+  string message = 1;
+}
+
+message NotifyResponse {
+  bool sent = 1;
+  string error = 2;
+}
+
+message BannedIPsRequest {}
+
+message BannedIPsResponse {
+  repeated string ips = 1;
+}
+
+service Notifier {
+  rpc SendMessage (NotifyRequest) returns (NotifyResponse) {}
+  rpc GetBannedIPs (BannedIPsRequest) returns (BannedIPsResponse) {}
+}
